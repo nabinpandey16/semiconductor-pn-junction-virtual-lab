@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\title{Semiconductor Band Theory and PN Junction Virtual Laboratory}
+\author{Nabin Pandey}
+\begin{document}
+\maketitle
+\section{Silicon and carrier statistics}
+Temperatures are in kelvin, energies in eV, concentrations in $\mathrm{cm}^{-3}$ here, and electrostatics uses SI. For silicon (Ioffe NSM Archive),
+\begin{align}
+E_g(T)&=1.17-\frac{4.73\times10^{-4}T^2}{T+636},\\
+N_C(T)&=6.2\times10^{15}T^{3/2},\qquad N_V(T)=3.5\times10^{15}T^{3/2},\\
+n_i&=\sqrt{N_CN_V}\exp[-E_g/(2k_{\mathrm{eV}}T)],\\
+E_i&=\tfrac12E_g+\tfrac12 k_{\mathrm{eV}}T\ln(N_V/N_C),\qquad
+f(E)=\frac{1}{1+\exp[(E-E_F)/(k_{\mathrm{eV}}T)]}.
+\end{align}
+Here $k_{\mathrm{eV}}=k_B/q$, and $E_V=0$. With complete ionization, $np=n_i^2$ and $n-p=\Delta=N_D-N_A$. Numerically stable majority/minority concentrations:
+\[
+N_{\rm maj}=\frac{\sqrt{\Delta^2+4n_i^2}+|\Delta|}{2},\qquad
+N_{\rm min}=\frac{n_i^2}{N_{\rm maj}},\qquad
+E_F=E_i+k_{\mathrm{eV}}T\ln(n/n_i).
+\]
+Mobility is illustrative: $\mu_n=1350(T/300)^{-1.5}$ and $\mu_p=480(T/300)^{-1.5}$ in $\mathrm{cm^2/(V\,s)}$. The bulk conductivity is $\sigma=q(n\mu_n+p\mu_p)$ in S/cm.
+\section{Abrupt PN junction}
+The p-side is at $x<0$, the n-side at $x>0$. Here $N_A,N_D$ use $\mathrm{m}^{-3}$ when calculating depletion quantities. With neutral-side majority concentrations $p_{p0},n_{n0}$ and thermal voltage $V_T=k_BT/q$,
+\begin{align}
+V_{bi}&=V_T\ln\left(\frac{p_{p0}n_{n0}}{n_i^2}\right)
+\simeq V_T\ln\left(\frac{N_AN_D}{n_i^2}\right),\qquad \psi=V_{bi}-V_j,\\
+W&=\sqrt{\frac{2\varepsilon_s\psi}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)},\\
+x_p&=\frac{N_DW}{N_A+N_D},\qquad x_n=\frac{N_AW}{N_A+N_D},\\
+E_{\max}&=qN_Ax_p/\varepsilon_s=qN_Dx_n/\varepsilon_s.
+\end{align}
+The depletion approximation is applied only for sufficiently extrinsic, nondegenerate regions and positive barrier.
+\begin{align}
+\rho(x)&=\begin{cases}-qN_A&-x_p\le x<0\\qN_D&0\le x<x_n\\0&\text{elsewhere}\end{cases},\\
+E(x)&=\begin{cases}-qN_A(x+x_p)/\varepsilon_s&-x_p\le x<0\\-qN_D(x_n-x)/\varepsilon_s&0\le x<x_n\\0&\text{elsewhere}\end{cases},\\
+\phi(x)&=\begin{cases}0&x<-x_p\\qN_A(x+x_p)^2/(2\varepsilon_s)&-x_p\le x<0\\\psi-qN_D(x_n-x)^2/(2\varepsilon_s)&0\le x<x_n\\\psi&x\ge x_n\end{cases}.
+\end{align}
+Electron energy bands (eV) are $E_C=E_g-\phi$, $E_V=-\phi$. At zero bias the Fermi level is flat. Under bias, neutral-region quasi-Fermi levels are shown separately; the nonequilibrium spatial profile is not modeled.
+\section{Diode transport}
+For an ideal long-base diode, $D_{n,p}=\mu_{n,p} V_T$, $L_{n,p}=\sqrt{D_{n,p}\tau_{n,p}}$, and
+\begin{align}
+I_s &= q A n_i^2\left(\frac{D_n}{L_n p_{p0}}+\frac{D_p}{L_p n_{n0}}\right),\\
+I_D &= I_s\operatorname{expm1}(V_j/(\eta V_T)),\qquad V=V_j+IR_s.
+\end{align}
+Use internally consistent area and concentration units (the code uses cm for diffusion and SI for electrostatics). The ideality factor $\eta$ is phenomenological. At forward bias $I_D\gg I_s$,
+\[
+\ln(I_D/1\mathrm{A})\simeq \ln(I_s/1\mathrm{A})+\frac{V_j}{\eta V_T}.
+\]
+\section{Capacitance profiling}
+\[
+C_j=\frac{\varepsilon_s A}{W},\qquad
+\frac{1}{C_j^2}=\frac{2}{q\varepsilon_s A^2}
+\left(\frac{1}{N_A}+\frac{1}{N_D}\right)(V_{bi}+V_R).
+\]
+If fitted to $1/C_j^2=a+bV_R$ (SI), $V_{bi}=a/b$ and
+\[
+N_{\rm eff}=\frac{2}{q\varepsilon_s A^2 b}=\frac{N_AN_D}{N_A+N_D}.
+\]
+Terminal reverse voltage represents junction reverse voltage only when series drop is negligible.
+\section{Phenomenological breakdown and solar cell}
+\[
+I_Z=-\frac{\max(0,-V_j-V_{BR})}{r_Z},\qquad I=I_D+I_Z
+\]
+in breakdown mode. The knee is independently adjustable; no avalanche or tunneling physics is solved.
+In photovoltaic mode, with current $I$ positive into p,
+\begin{align}
+I&=I_D+V_j/R_{sh}-I_{ph},\qquad V_j=V-IR_s,\\
+I_{\rm out}&=-I,\qquad P=-VI,\\
+I_{sc}&=I_{\rm out}(0),\qquad I_{\rm out}(V_{oc})=0,\\
+FF&=\frac{P_{\max}}{V_{oc}I_{sc}},\qquad
+\eta_{PV}=P_{\max}/P_{\rm incident}.
+\end{align}
+The incident flux is set to $0.1\,\mathrm{W/cm^2}$ per sun.
+\section{Measurement and regression}
+Noise is illustrative independent Gaussian with standard deviation $g(0.01|I|+1\,\mathrm{nA})$ and $g(0.01C+0.01\,\mathrm{pF})$ for current and capacitance respectively. For an OLS fit $y=a+bx$,
+\[
+\mathrm{SE}(b)=\sqrt{\frac{\sum_i(y_i-a-bx_i)^2}{(m-2)\sum_i(x_i-\bar x)^2}}.
+\]
+Use residuals to assess model mismatch. Transformed noise is generally heteroscedastic, so the conditional OLS error is not complete uncertainty. No physical lab measurements are claimed.
+\end{document}
