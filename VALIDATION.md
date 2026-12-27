@@ -14,3 +14,11 @@ python verify.py
 node --check app.js
 ```
 Node 24 / Python 3.12. No external packages.
+
+## Deployed browser tests
+- Public GitHub Pages build succeeded. All ten initial repository files matched the tested local contents.
+- Desktop Chrome: switched intrinsic and p-type specimens; intrinsic n = p = 8.68e9 cm⁻³, p-type Fermi shift −0.301 eV; verified equilibrium junction W = 0.432 µm and C = 239.788 pF; reverse −1 V W = 0.667 µm, C = 155.246 pF.
+- Breakdown mode at terminal −6 V: current −18 mA with default Zener parameters. Solar mode: Isc = 0.350 mA, Voc = 0.678 V, Pmax = 0.192 mW, FF = 80.9%; P–V plot visible.
+- Noise-free 61-point I–V sweep recovered η = 1.200 and Is = 1.14e−13 A (six points in the selected fit window); noise-free 61-point C–V sweep recovered Neff = 5.00e15 cm⁻³ and Vbi = 0.7217 V. R² rounded to 1.00000.
+- Browser completed the measurement CSV, report, LaTeX and bulk-temperature CSV downloads. Eleven MathML equations were visible in theory module. Desktop layout inspected.
+- Follow-up refinements: zero passive-bias current now exactly zero when the implicit series equation is already satisfied; adaptive ion symbol separation and distributed illumination arrows improve the schematic. Re-ran all numerical and syntax tests. Mobile and standalone LaTeX compilation remain untested.

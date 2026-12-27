@@ -26,7 +26,7 @@ function setup(p){
 }
 function intrinsicCurrent(p,s,vj){const Id=s.Is*Math.expm1(vj/(p.eta*s.VT));const Iz=p.mode==='zener'?-Math.max(0,-vj-p.br)/p.rz:0;const Ish=p.mode==='solar'?vj/10**p.logRsh:0;return {I:Id+Iz+Ish-s.Iph,Id,Iz,Ish};}
 function solve(p,V=p.bias,s=setup(p)){
- let vj=V;if(p.rs>0){let lo=Math.min(V,0)-1,hi=Math.max(V,0)+1;
+ let vj=V;if(p.rs>0&&intrinsicCurrent(p,s,V).I!==0){let lo=Math.min(V,0)-1,hi=Math.max(V,0)+1;
  const f=v=>v+p.rs*intrinsicCurrent(p,s,v).I-V;
  for(let j=0;j<64&&f(lo)>0;j++)lo=lo*2-1;
  for(let j=0;j<64&&f(hi)<0;j++)hi=hi*2+1;
